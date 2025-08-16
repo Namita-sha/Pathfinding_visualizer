@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🗺️ Pathfinding Visualizer</h1>
+            <button id="themeToggle" class="theme-toggle">🌙</button>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="controls-row">
+                <div class="control-group">
+                    <label for="algorithmSelect">Algorithm:</label>
+                    <select id="algorithmSelect">
+                        <option value="dijkstra">Dijkstra's Algorithm</option>
+                        <option value="astar">A* Search</option>
+                        <option value="bfs">Breadth-First Search</option>
+                        <option value="dfs">Depth-First Search</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="speedSlider">Speed:</label>
+                    <input type="range" id="speedSlider" min="1" max="10" value="5" class="slider">
+                    <span id="speedLabel">Normal</span>
+                </div>
+
+                <div class="control-group">
+                    <button id="startBtn" class="btn btn-primary">▶️ Start</button>
+                    <button id="clearPathBtn" class="btn btn-secondary">🧹 Clear Path</button>
+                    <button id="resetBtn" class="btn btn-danger">🔄 Reset Grid</button>
+                </div>
+            </div>
+
+            <!-- Drawing Mode Controls -->
+            <div class="controls-row">
+                <div class="control-group">
+                    <label>Drawing Mode:</label>
+                    <div class="mode-buttons">
+                        <button id="wallMode" class="mode-btn active" data-mode="wall">🧱 Wall</button>
+                        <button id="weightMode" class="mode-btn" data-mode="weight">⚖️ Weight</button>
+                        <button id="eraseMode" class="mode-btn" data-mode="erase">🧽 Erase</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="weightValue">Weight Value:</label>
+                    <input type="number" id="weightValue" min="2" max="10" value="5" class="weight-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">Algorithm:</span>
+                <span id="currentAlgorithm">Dijkstra's Algorithm</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Time Complexity:</span>
+                <span id="timeComplexity">O(V²)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Space Complexity:</span>
+                <span id="spaceComplexity">O(V)</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Nodes Visited:</span>
+                <span id="nodesVisited">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Path Length:</span>
+                <span id="pathLength">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Execution Time:</span>
+                <span id="executionTime">0ms</span>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color start-node"></div>
+                <span>Start Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color end-node"></div>
+                <span>End Node</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color wall-node"></div>
+                <span>Wall</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color weight-node"></div>
+                <span>Weight (5x)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color visited-node"></div>
+                <span>Visited</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color path-node"></div>
+                <span>Shortest Path</span>
+            </div>
+        </div>
+
+        <!-- Grid Container -->
+        <div class="grid-container">
+            <div id="grid" class="grid"></div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>🎮 How to Use:</h3>
+            <ul>
+                <li><strong>🎯 Move Start/End:</strong> Click and drag the green (start) or red (end) nodes</li>
+                <li><strong>🧱 Draw Walls:</strong> Select "Wall" mode and click/drag on the grid</li>
+                <li><strong>⚖️ Add Weights:</strong> Select "Weight" mode and click on nodes (costs 5x more to traverse)</li>
+                <li><strong>🧽 Erase:</strong> Select "Erase" mode to remove walls or weights</li>
+                <li><strong>▶️ Visualize:</strong> Choose an algorithm and click "Start" to see it in action</li>
+                <li><strong>🐢 Speed Control:</strong> Adjust the slider to change animation speed</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
